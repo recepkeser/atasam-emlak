@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atasam Emlak | Premium Yaşam Alanları</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Gelişmiş Arka Plan Efekti -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigasyon -->
+    <header class="navbar glass">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i class='bx bx-building-house'></i>
+                Atasam<span>Emlak</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#home" class="active">Ana Sayfa</a>
+                <a href="#satilik">Satılık</a>
+                <a href="#kiralik">Kiralık</a>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="ilan-olustur.html" class="btn-ilan-ver" style="text-decoration: none;"><i class='bx bx-plus-circle'></i> İlan Ver</a>
+                <a href="login.html" class="btn-primary" id="loginBtn" style="text-decoration: none;">Giriş Yap</a>
+                
+                <a href="profili-tamamla.html" id="completeProfileBtn" style="display: none; background: rgba(255, 150, 0, 0.15); color: #ffb84d; border: 1px solid #ffb84d; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; text-decoration: none; font-weight: 600; white-space: nowrap;"><i class='bx bx-error-circle'></i> Profili Tamamla</a>
+                
+                <div id="userProfile" class="profile-menu-container" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem; background: rgba(255,255,255,0.05); padding: 0.4rem 1rem; border-radius: 50px; border: 1px solid var(--glass-border); cursor: pointer;">
+                        <img id="userAvatar" src="" alt="Profil" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                        <span id="userName" style="font-weight: 500; font-size: 0.9rem;"></span>
+                        <i class='bx bx-chevron-down' style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="profile-dropdown">
+                        <a href="profili-tamamla.html"><i class='bx bx-user'></i> Profili Düzenle</a>
+                        <a href="#"><i class='bx bx-lock-alt'></i> Şifreyi Düzenle</a>
+                        <a href="ilan-olustur.html"><i class='bx bx-plus-circle'></i> İlan Ver</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logoutBtn" style="color: #ff4d4d;"><i class='bx bx-log-out'></i> Çıkış Yap</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class='bx bx-menu'></i></div>
+        </div>
+    </header>
+
+    <!-- Hero Bölümü -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text fade-in-up">
+                <div class="badge">✨ Geleceğin Lüks Evleri</div>
+                <h1>Hayalinizdeki <span>Premium</span> Yaşam Alanını Keşfedin</h1>
+                <p>Modern mimari, cam tasarımlar ve akıllı ev teknolojileriyle donatılmış eşsiz portföyümüze göz atın. Yeni eviniz sizi bekliyor.</p>
+                
+                <!-- Arama (Glassmorphism) -->
+                <div class="search-box glass">
+                    <div class="search-field">
+                        <i class='bx bx-current-location'></i>
+                        <input type="text" placeholder="Şehir, ilçe veya mahalle arayın...">
+                    </div>
+                    <div class="divider"></div>
+                    <div class="search-field">
+                        <i class='bx bx-home-alt'></i>
+                        <select>
+                            <option value="">Ev Tipi</option>
+                            <option value="villa">Villa</option>
+                            <option value="daire">Rezidans Daire</option>
+                        </select>
+                    </div>
+                    <button class="btn-search"><i class='bx bx-search'></i> Ara</button>
+                </div>
+
+                <div class="hero-cta-group">
+                    <a href="ilan-olustur.html" class="btn-hero-ilan">
+                        <i class='bx bx-plus-circle'></i> Hemen İlan Ver
+                    </a>
+                    <span class="hero-cta-note"><i class='bx bx-check-circle'></i> Ücretsiz & Hızlı</span>
+                </div>
+            </div>
+            
+            <!-- Hero Sağ Görsel -->
+            <div class="hero-image-wrapper fade-in-up delay-1">
+                <div class="hero-image glass">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lüks Villa">
+                    
+                    <div class="floating-card glass">
+                        <div class="icon-box"><i class='bx bx-check-shield'></i></div>
+                        <div>
+                            <h4>Güvenilir</h4>
+                            <p>Premium Hizmet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Öne Çıkan İlanlar -->
+    <section id="satilik" class="featured">
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>Öne Çıkan İlanlar</h2>
+                <p>Sizin için seçtiğimiz en seçkin yaşam alanları.</p>
+            </div>
+
+            <div class="cards-grid" id="ilanlar-grid">
+                <p style="color:var(--text-muted); text-align:center; grid-column:1/-1;">İlanlar yükleniyor...</p>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <button class="btn-outline glass">Tüm İlanları Gör <i class='bx bx-right-arrow-alt'></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass" style="margin-top: 5rem; padding: 2rem 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <h3 style="margin-bottom: 1rem;"><i class='bx bx-building-house'></i> Atasam<span style="color: var(--accent);">Emlak</span></h3>
+            <p style="color: var(--text-muted);">&copy; 2026 Atasam Emlak. Tüm hakları saklıdır. &nbsp;|&nbsp; Design By <span style="color: var(--accent); font-weight: 600;">Rvk</span> &nbsp;·&nbsp; Coding <span style="color: var(--accent-secondary); font-weight: 600;">Himself</span></p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="firebase-listings-display.js"></script>
+</body>
+</html>

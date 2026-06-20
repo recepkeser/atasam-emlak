@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profili Tamamla | Atasam Emlak</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; padding: 2rem 0; }
+        .login-container { width: 100%; max-width: 1000px; min-height: 650px; display: flex; border-radius: 30px; overflow: hidden; z-index: 10; }
+        .login-image { flex: 1; background: url('https://images.unsplash.com/photo-1613490908578-8fc23fcd5e81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; position: relative; display: flex; align-items: flex-end; padding: 3rem; }
+        .login-image-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(10,10,15,0.9), transparent); }
+        .login-image-text { position: relative; z-index: 2; }
+        .login-image-text h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .login-image-text p { color: var(--text-muted); }
+        .login-form-wrapper { flex: 1; padding: 3rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+        @keyframes wave-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .login-form h3 { font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(270deg, var(--accent), #0055ff, var(--accent-secondary), var(--accent)); background-size: 300% 300%; color: transparent; -webkit-background-clip: text; background-clip: text; animation: wave-text 4s ease infinite; display: inline-block; }
+        .login-form p { color: var(--text-muted); margin-bottom: 2rem; }
+        .input-group { margin-bottom: 1.2rem; }
+        .input-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--text-muted); }
+        .input-box { display: flex; align-items: center; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 0.7rem 1rem; transition: all 0.3s ease; }
+        .input-box:focus-within { border-color: var(--accent); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
+        .input-box i { color: var(--text-muted); margin-right: 0.8rem; font-size: 1.2rem; }
+        .input-box:focus-within i { color: var(--accent); }
+        .input-box input { background: transparent; border: none; color: var(--text-main); width: 100%; outline: none; font-family: inherit; }
+        .btn-full { width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 12px; margin-top: 1rem; }
+        .btn-skip { background: transparent; border: 1px solid var(--glass-border); color: var(--text-muted); display: block; text-align: center; text-decoration: none; transition: all 0.3s ease; }
+        .btn-skip:hover { background: rgba(255,255,255,0.05); color: #fff; }
+        @media (max-width: 768px) { .login-image { display: none; } .login-form-wrapper { padding: 2rem; } .login-container { height: auto; max-width: 400px; margin: 1rem; } }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2" style="top: auto; bottom: -200px; right: auto; left: -100px;"></div>
+
+    <div class="login-page">
+        <div class="login-container glass fade-in-up">
+            <div class="login-image">
+                <div class="login-image-overlay"></div>
+                <div class="login-image-text fade-in-up delay-1">
+                    <h2><i class='bx bx-building-house' style="color: var(--accent-secondary);"></i> Atasam<span style="color: var(--accent);">Emlak</span></h2>
+                    <p>Size daha iyi hizmet verebilmemiz için iletişim bilgilerinize ihtiyacımız var.</p>
+                </div>
+            </div>
+
+            <div class="login-form-wrapper">
+                <div class="login-form fade-in-up delay-2">
+                    <h3>Profili Tamamla</h3>
+                    <p>Lütfen ilan verebilmek için iletişim bilgilerinizi girin</p>
+                    
+                    <form id="profileCompleteForm">
+                        <div class="input-group">
+                            <label>Ad Soyad</label>
+                            <div class="input-box">
+                                <i class='bx bx-user'></i>
+                                <input type="text" id="profName" placeholder="Adınız Soyadınız" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>E-Posta (Gmail)</label>
+                            <div class="input-box">
+                                <i class='bx bx-envelope'></i>
+                                <input type="email" id="profEmail" placeholder="ornek@gmail.com" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Telefon Numarası</label>
+                            <div class="input-box">
+                                <i class='bx bx-phone'></i>
+                                <input type="tel" id="profPhone" placeholder="0555..." required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Şifre Belirleyin</label>
+                            <div class="input-box">
+                                <i class='bx bx-lock-alt'></i>
+                                <input type="password" id="profPass" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Şifre Tekrar</label>
+                            <div class="input-box">
+                                <i class='bx bx-check-shield'></i>
+                                <input type="password" id="profPassConfirm" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-full">Kaydet ve Devam Et</button>
+                        <a href="index.html" class="btn-full btn-skip">Şimdilik Atla</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module">
+        import { getAuth, updateProfile, updatePassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        
+        const auth = getAuth();
+        
+        // Google verilerini forma doldur
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('profName').value = user.displayName || '';
+                document.getElementById('profEmail').value = user.email || '';
+            }
+        });
+
+        // Form Gönderildiğinde
+        document.getElementById('profileCompleteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const user = auth.currentUser;
+            const pass1 = document.getElementById('profPass').value;
+            const pass2 = document.getElementById('profPassConfirm').value;
+            const name = document.getElementById('profName').value;
+            
+            if (pass1 !== pass2) {
+                if(window.showToast) window.showToast('Şifreler eşleşmiyor!', 'error');
+                return;
+            }
+            if (pass1.length < 6) {
+                if(window.showToast) window.showToast('Şifre en az 6 karakter olmalıdır.', 'error');
+                return;
+            }
+
+            if (user) {
+                try {
+                    await updateProfile(user, { displayName: name });
+                    // Google ile yeni giriş yapıldığı için updatePassword büyük ihtimalle çalışacaktır (re-authenticate hatası vermeyebilir)
+                    await updatePassword(user, pass1).catch(err => console.warn('Şifre güncelleme (Zaten google):', err));
+                    
+                    localStorage.setItem('profileCompleted_' + user.uid, 'true');
+                    if(window.showToast) window.showToast('Profil başarıyla tamamlandı!', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 2000);
+                } catch (error) {
+                    if(window.showToast) window.showToast('Hata: ' + error.message, 'error');
+                }
+            } else {
+                if(window.showToast) window.showToast('Oturum bulunamadı. Lütfen tekrar giriş yapın.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

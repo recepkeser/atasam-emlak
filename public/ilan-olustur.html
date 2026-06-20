@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Oluştur | Atasam Emlak</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .create-page {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 4rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 30px;
+            padding: 3rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .form-section-title i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            background: rgba(0, 240, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-section-title h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-input {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .form-input i {
+            color: var(--text-muted);
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .form-input:focus-within i {
+            color: var(--accent);
+        }
+
+        .form-input input,
+        .form-input select,
+        .form-input textarea {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+            resize: none;
+        }
+
+        .form-input select option {
+            background: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        .form-input textarea {
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        /* Tür Seçme Butonları */
+        .type-selector {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .type-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .type-btn.active-sell {
+            background: rgba(138, 43, 226, 0.2);
+            border-color: var(--accent-secondary);
+            color: #fff;
+        }
+
+        .type-btn.active-rent {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Fotoğraf Yükleme Alanı */
+        .upload-area {
+            border: 2px dashed var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent);
+            background: rgba(0, 240, 255, 0.03);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .upload-area h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .upload-area p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Preview */
+        .image-preview {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .preview-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-item .remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 50, 50, 0.8);
+            border: none;
+            color: #fff;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Gönder Butonu */
+        .submit-section {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+            color: #fff;
+            border: none;
+            padding: 1rem 4rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 240, 255, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+                margin: 0 1rem;
+            }
+
+            .type-selector {
+                flex-direction: column;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Efektleri -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigasyon -->
+    <header class="navbar glass">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class='bx bx-building-house'></i>
+                Atasam<span>Emlak</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="index.html#satilik">Satılık</a>
+                <a href="index.html#kiralik">Kiralık</a>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
+                <a href="login.html" class="btn-primary" id="loginBtn" style="text-decoration: none;">Giriş Yap</a>
+                
+                <a href="profili-tamamla.html" id="completeProfileBtn" style="display: none; background: rgba(255, 150, 0, 0.15); color: #ffb84d; border: 1px solid #ffb84d; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; text-decoration: none; font-weight: 600; white-space: nowrap;"><i class='bx bx-error-circle'></i> Profili Tamamla</a>
+                
+                <div id="userProfile" class="profile-menu-container" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem; background: rgba(255,255,255,0.05); padding: 0.4rem 1rem; border-radius: 50px; border: 1px solid var(--glass-border); cursor: pointer;">
+                        <img id="userAvatar" src="" alt="Profil" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                        <span id="userName" style="font-weight: 500; font-size: 0.9rem;"></span>
+                        <i class='bx bx-chevron-down' style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="profile-dropdown">
+                        <a href="profili-tamamla.html"><i class='bx bx-user'></i> Profili Düzenle</a>
+                        <a href="#"><i class='bx bx-lock-alt'></i> Şifreyi Düzenle</a>
+                        <a href="ilan-olustur.html"><i class='bx bx-plus-circle'></i> İlan Ver</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logoutBtn" style="color: #ff4d4d;"><i class='bx bx-log-out'></i> Çıkış Yap</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class='bx bx-menu'></i></div>
+        </div>
+    </header>
+
+    <!-- Sayfa İçeriği -->
+    <section class="create-page">
+        <div class="container">
+            <div class="page-header fade-in-up">
+                <h1>Yeni <span>İlan</span> Oluştur</h1>
+                <p>Mülkünüzü binlerce potansiyel alıcıya ulaştırın.</p>
+            </div>
+
+            <div class="form-container glass fade-in-up delay-1">
+                <form id="createListingForm">
+
+                    <!-- Bölüm 1: İlan Türü -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class='bx bx-category'></i>
+                            <h3>İlan Türü</h3>
+                        </div>
+                        <div class="type-selector">
+                            <button type="button" class="type-btn active-sell" onclick="selectType(this, 'sell')">
+                                <i class='bx bx-purchase-tag'></i> Satılık
+                            </button>
+                            <button type="button" class="type-btn" onclick="selectType(this, 'rent')">
+                                <i class='bx bx-key'></i> Kiralık
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bölüm 2: Mülk Bilgileri -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class='bx bx-home-heart'></i>
+                            <h3>Mülk Bilgileri</h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>İlan Başlığı</label>
+                                <div class="form-input">
+                                    <i class='bx bx-edit'></i>
+                                    <input type="text" id="ilanBasligi" placeholder="Örn: Boğaz Manzaralı Lüks Villa" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Mülk Tipi</label>
+                                <div class="form-input">
+                                    <i class='bx bx-building'></i>
+                                    <select id="propertyType" onchange="handlePropertyTypeChange()" required>
+                                        <option value="">Seçiniz</option>
+                                        <option value="villa">Villa</option>
+                                        <option value="rezidans">Rezidans Daire</option>
+                                        <option value="daire">Daire</option>
+                                        <option value="mustakil">Müstakil Ev</option>
+                                        <option value="arsa">Arsa</option>
+                                        <option value="isyeri">İş Yeri</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Fiyat (₺)</label>
+                                <div class="form-input">
+                                    <i class='bx bx-lira'></i>
+                                    <input type="number" id="fiyat" placeholder="Örn: 5000000" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Brüt Alan (m²)</label>
+                                <div class="form-input">
+                                    <i class='bx bx-area'></i>
+                                    <input type="number" id="brutAlan" placeholder="Örn: 250" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Net Alan (m²)</label>
+                                <div class="form-input">
+                                    <i class='bx bx-shape-square'></i>
+                                    <input type="number" id="netAlan" placeholder="Örn: 220" required>
+                                </div>
+                            </div>
+                            <div class="form-group" id="odaSayisiGroup">
+                                <label>Oda Sayısı</label>
+                                <div class="form-input">
+                                    <i class='bx bx-bed'></i>
+                                    <select id="odaSayisi" required>
+                                        <option value="">Seçiniz</option>
+                                        <option value="1+0">1+0 (Stüdyo)</option>
+                                        <option value="1+1">1+1</option>
+                                        <option value="2+1">2+1</option>
+                                        <option value="3+1">3+1</option>
+                                        <option value="4+1">4+1</option>
+                                        <option value="5+1">5+1</option>
+                                        <option value="6+">6 ve üzeri</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group" id="banyoSayisiGroup">
+                                <label>Banyo Sayısı</label>
+                                <div class="form-input">
+                                    <i class='bx bx-bath'></i>
+                                    <select id="banyoSayisi" required>
+                                        <option value="">Seçiniz</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5+">5 ve üzeri</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Arsa Özel Alanları (Başlangıçta Gizli) -->
+                            <div class="form-group" id="imarDurumuGroup" style="display: none;">
+                                <label>İmar Durumu</label>
+                                <div class="form-input">
+                                    <i class='bx bx-map-alt'></i>
+                                    <select id="imarDurumu">
+                                        <option value="">Seçiniz</option>
+                                        <option value="konut">Konut İmarlı</option>
+                                        <option value="ticari">Ticari İmarlı</option>
+                                        <option value="sanayi">Sanayi İmarlı</option>
+                                        <option value="turizm">Turizm İmarlı</option>
+                                        <option value="tarla">Tarla (İmarsız)</option>
+                                        <option value="bagbahce">Bağ / Bahçe</option>
+                                        <option value="diger">Diğer</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group" id="adaGroup" style="display: none;">
+                                <label>Ada Numarası</label>
+                                <div class="form-input">
+                                    <i class='bx bx-map'></i>
+                                    <input type="number" id="adaNumarasi" placeholder="Örn: 102">
+                                </div>
+                            </div>
+                            <div class="form-group" id="parselGroup" style="display: none;">
+                                <label>Parsel Numarası</label>
+                                <div class="form-input">
+                                    <i class='bx bx-layer'></i>
+                                    <input type="number" id="parselNumarasi" placeholder="Örn: 45">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Bölüm 3: Konum -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class='bx bx-map'></i>
+                            <h3>Konum Bilgileri</h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Şehir</label>
+                                <div class="form-input">
+                                    <i class='bx bx-current-location'></i>
+                                    <select id="sehir" required>
+                                        <option value="">Şehir Seçiniz</option>
+                                        <option value="istanbul">İstanbul</option>
+                                        <option value="ankara">Ankara</option>
+                                        <option value="izmir">İzmir</option>
+                                        <option value="antalya">Antalya</option>
+                                        <option value="bursa">Bursa</option>
+                                        <option value="mugla">Muğla</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>İlçe</label>
+                                <div class="form-input">
+                                    <i class='bx bx-map-pin'></i>
+                                    <input type="text" id="ilce" placeholder="Örn: Sarıyer" required>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Adres Detayı</label>
+                                <div class="form-input">
+                                    <i class='bx bx-location-plus'></i>
+                                    <input type="text" id="adresDetay" placeholder="Mahalle, cadde, sokak bilgisi...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bölüm 4: Açıklama -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class='bx bx-detail'></i>
+                            <h3>İlan Açıklaması</h3>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-input" style="align-items: flex-start;">
+                                <i class='bx bx-text' style="margin-top: 0.3rem;"></i>
+                                <textarea id="aciklama" placeholder="Mülkünüzün öne çıkan özelliklerini, konumunun avantajlarını ve alıcıları cezbedecek detayları yazın..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bölüm 5: Fotoğraflar -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class='bx bx-camera'></i>
+                            <h3>Fotoğraflar</h3>
+                        </div>
+                        <div class="upload-area" id="uploadArea">
+                            <i class='bx bx-cloud-upload'></i>
+                            <h4>Fotoğrafları sürükleyin veya tıklayın</h4>
+                            <p>PNG, JPG veya WEBP • Maks. 10 fotoğraf • Her biri maks. 5MB</p>
+                            <input type="file" id="fileInput" multiple accept="image/*">
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+
+                    <!-- Gönder -->
+                    <div class="submit-section">
+                        <button type="submit" class="btn-submit">
+                            <i class='bx bx-rocket'></i> İlanı Yayınla
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass" style="padding: 2rem 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <h3 style="margin-bottom: 1rem;"><i class='bx bx-building-house'></i> Atasam<span style="color: var(--accent);">Emlak</span></h3>
+            <p style="color: var(--text-muted);">&copy; 2026 Atasam Emlak. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // İlan Türü Seçimi (Satılık / Kiralık)
+        function selectType(btn, type) {
+            document.querySelectorAll('.type-btn').forEach(b => {
+                b.classList.remove('active-sell', 'active-rent');
+            });
+            if (type === 'sell') {
+                btn.classList.add('active-sell');
+            } else {
+                btn.classList.add('active-rent');
+            }
+        }
+
+        // Fotoğraf Yükleme ve Önizleme
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        let uploadedFiles = [];
+
+        fileInput.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            
+            files.forEach(file => {
+                if (uploadedFiles.length >= 10) return;
+                if (!file.type.startsWith('image/')) return;
+                uploadedFiles.push(file);
+            });
+            renderPreviews();
+        });
+
+        window.makeVitrinByIndex = function(index) {
+            if (index > 0) {
+                const fileToMove = uploadedFiles.splice(index, 1)[0];
+                uploadedFiles.unshift(fileToMove);
+                renderPreviews();
+            }
+        };
+
+        let dragStartIndex = -1;
+
+        window.handleDragStart = function(e, index) {
+            dragStartIndex = index;
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', index.toString());
+            setTimeout(() => {
+                const item = e.target.closest('.preview-item');
+                if (item) item.style.opacity = '0.4';
+            }, 0);
+        };
+
+        window.handleDragOver = function(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const item = e.target.closest('.preview-item');
+            if(item) item.style.borderColor = 'var(--accent)';
+        };
+
+        window.handleDragLeave = function(e) {
+            const item = e.target.closest('.preview-item');
+            if(item) item.style.borderColor = 'var(--glass-border)';
+        };
+
+        window.handleDrop = function(e, dropIndex) {
+            e.preventDefault();
+            if (dragStartIndex === -1 || dragStartIndex === dropIndex) return;
+            const draggedItem = uploadedFiles.splice(dragStartIndex, 1)[0];
+            uploadedFiles.splice(dropIndex, 0, draggedItem);
+            dragStartIndex = -1;
+            renderPreviews();
+        };
+
+        function removeImage(btn) {
+            const item = btn.parentElement;
+            const index = Array.from(imagePreview.children).indexOf(item);
+            uploadedFiles.splice(index, 1);
+            renderPreviews();
+        }
+
+        function renderPreviews() {
+            imagePreview.innerHTML = '';
+            uploadedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.setAttribute('draggable', 'true');
+                    div.setAttribute('ondragstart', `handleDragStart(event, ${index})`);
+                    div.setAttribute('ondragover', `handleDragOver(event)`);
+                    div.setAttribute('ondragleave', `handleDragLeave(event)`);
+                    div.setAttribute('ondrop', `handleDrop(event, ${index})`);
+                    div.setAttribute('ondragend', `this.style.opacity='1'; this.style.borderColor='var(--glass-border)';`);
+                    
+                    let vitrinHtml = '';
+                    if (index === 0) {
+                        vitrinHtml = `<div class="vitrin-badge"><i class='bx bxs-crown'></i> VİTRİN</div>`;
+                    } else {
+                        vitrinHtml = `<div onclick="makeVitrinByIndex(${index})" style="position:absolute; bottom:0; left:0; width:100%; background:rgba(0,0,0,0.7); color:#fff; text-align:center; font-size:0.75rem; padding:6px 0; cursor:pointer; font-weight:600; transition:all 0.2s; z-index:10;" onmouseover="this.style.background='var(--accent)'; this.style.color='#000';" onmouseout="this.style.background='rgba(0,0,0,0.7)'; this.style.color='#fff';">VİTRİN YAP</div>`;
+                    }
+
+                    div.innerHTML = `
+                        <img src="${e.target.result}" alt="Önizleme">
+                        ${vitrinHtml}
+                        <button type="button" class="remove-btn" onclick="removeImage(this)" style="top:4px; right:4px; z-index:15;">✕</button>
+                    `;
+                    imagePreview.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Sürükle-Bırak
+        const uploadArea = document.getElementById('uploadArea');
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--accent)';
+            uploadArea.style.background = 'rgba(0, 240, 255, 0.05)';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = 'var(--glass-border)';
+            uploadArea.style.background = 'transparent';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--glass-border)';
+            uploadArea.style.background = 'transparent';
+            fileInput.files = e.dataTransfer.files;
+            fileInput.dispatchEvent(new Event('change'));
+        });
+
+        // Mülk Tipi Değişimi (Dinamik Form)
+        function handlePropertyTypeChange() {
+            const type = document.getElementById('propertyType').value;
+            const odaSayisiGroup = document.getElementById('odaSayisiGroup');
+            const banyoSayisiGroup = document.getElementById('banyoSayisiGroup');
+            const imarDurumuGroup = document.getElementById('imarDurumuGroup');
+            const adaGroup = document.getElementById('adaGroup');
+            const parselGroup = document.getElementById('parselGroup');
+            
+            const odaSelect = document.getElementById('odaSayisi');
+            const banyoSelect = document.getElementById('banyoSayisi');
+            
+            if (type === 'arsa') {
+                odaSayisiGroup.style.display = 'none';
+                banyoSayisiGroup.style.display = 'none';
+                if(odaSelect) odaSelect.required = false;
+                if(banyoSelect) banyoSelect.required = false;
+                
+                imarDurumuGroup.style.display = 'block';
+                adaGroup.style.display = 'block';
+                parselGroup.style.display = 'block';
+            } else {
+                odaSayisiGroup.style.display = 'block';
+                banyoSayisiGroup.style.display = 'block';
+                if(odaSelect) odaSelect.required = true;
+                if(banyoSelect) banyoSelect.required = true;
+                
+                imarDurumuGroup.style.display = 'none';
+                adaGroup.style.display = 'none';
+                parselGroup.style.display = 'none';
+            }
+        }
+
+        // Fotoğraf listesini global yap ki firebase-listing.js okuyabilsin
+        window._uploadedFiles = uploadedFiles;
+
+        // Form Gönderimi - firebase-listing.js modülü tarafından yönetiliyor
+        // (onAuthStateChanged içinde dinleniyor, burada alert/submit gerek yok)
+    </script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="firebase-listing.js"></script>
+</body>
+</html>

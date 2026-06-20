@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Detayları | Atasam Emlak</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Arka Plan Efektleri -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigasyon -->
+    <header class="navbar glass">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class='bx bx-building-house'></i>
+                Atasam<span>Emlak</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="index.html#satilik">Satılık</a>
+                <a href="index.html#kiralik">Kiralık</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="ilan-olustur.html" class="btn-ilan-ver" style="text-decoration: none;"><i class='bx bx-plus-circle'></i> İlan Ver</a>
+                <a href="login.html" class="btn-primary" id="loginBtn" style="text-decoration: none;">Giriş Yap</a>
+                
+                <div id="userProfile" class="profile-menu-container" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem; background: rgba(255,255,255,0.05); padding: 0.4rem 1rem; border-radius: 50px; border: 1px solid var(--glass-border); cursor: pointer;">
+                        <img id="userAvatar" src="" alt="Profil" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                        <span id="userName" style="font-weight: 500; font-size: 0.9rem;"></span>
+                        <i class='bx bx-chevron-down' style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="profile-dropdown">
+                        <a href="ilan-olustur.html"><i class='bx bx-plus-circle'></i> İlan Ver</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logoutBtn" style="color: #ff4d4d;"><i class='bx bx-log-out'></i> Çıkış Yap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Detay Sayfası İçeriği -->
+    <section class="detail-page">
+        <div class="container" id="detailContainer">
+            <p style="text-align:center; color: var(--text-muted); margin-top: 5rem;">İlan yükleniyor, lütfen bekleyin...</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass" style="margin-top: 5rem; padding: 2rem 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <h3 style="margin-bottom: 1rem;"><i class='bx bx-building-house'></i> Atasam<span style="color: var(--accent);">Emlak</span></h3>
+            <p style="color: var(--text-muted);">&copy; 2026 Atasam Emlak. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="firebase-listing-detail.js"></script>
+</body>
+</html>

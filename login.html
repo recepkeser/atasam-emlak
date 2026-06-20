@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | Atasam Emlak</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 1150px;
+            height: 700px;
+            display: flex;
+            border-radius: 30px;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .login-image {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 3rem;
+        }
+        
+        .login-image-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(10,10,15,0.9), transparent);
+        }
+        
+        .login-image-text {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .login-image-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-image-text p {
+            color: var(--text-muted);
+        }
+        
+        .login-form-wrapper {
+            flex: 1;
+            padding: 5rem 6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+            z-index: 20;
+        }
+        
+        .back-link:hover {
+            color: var(--accent);
+        }
+        
+        @keyframes wave-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .login-form h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(270deg, var(--accent), #0055ff, var(--accent-secondary), var(--accent));
+            background-size: 300% 300%;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: wave-text 4s ease infinite;
+            display: inline-block;
+        }
+        
+        .login-form p {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+        
+        .input-group {
+            margin-bottom: 2.2rem;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .input-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-box:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+        
+        .input-box i {
+            color: var(--text-muted);
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+        
+        .input-box:focus-within i {
+            color: var(--accent);
+        }
+        
+        .input-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: right;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: -0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-full {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 12px;
+        }
+        
+        .social-login {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .social-login p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .social-login p::before, .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: var(--glass-border);
+        }
+        
+        .social-login p::before { left: 0; }
+        .social-login p::after { right: 0; }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            background: var(--accent);
+            color: #000;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .login-image { display: none; }
+            .login-form-wrapper { padding: 2rem; }
+            .login-container { height: auto; max-width: 400px; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Efektleri -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2" style="top: auto; bottom: -200px; right: auto; left: -100px;"></div>
+
+    <div class="login-page">
+        <a href="index.html" class="back-link"><i class='bx bx-left-arrow-alt'></i> Ana Sayfaya Dön</a>
+        
+        <div class="login-container glass fade-in-up">
+            
+            <!-- Sol Görsel Kısmı -->
+            <div class="login-image">
+                <div class="login-image-overlay"></div>
+                <div class="login-image-text fade-in-up delay-1">
+                    <h2><i class='bx bx-building-house' style="color: var(--accent-secondary);"></i> Atasam<span style="color: var(--accent);">Emlak</span></h2>
+                    <p>Premium yaşam alanlarına açılan kapınız. Hayalinizdeki ev, sadece bir giriş uzaklığında.</p>
+                </div>
+            </div>
+
+            <!-- Sağ Form Kısmı -->
+            <div class="login-form-wrapper">
+                <div class="login-form fade-in-up delay-2">
+                    <h3>Hoş Geldiniz</h3>
+                    <p>Lütfen hesabınıza giriş yapın</p>
+                    
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label>E-Posta Adresi</label>
+                            <div class="input-box">
+                                <i class='bx bx-envelope'></i>
+                                <input type="email" id="loginEmail" placeholder="ornek@mail.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Şifre</label>
+                            <div class="input-box">
+                                <i class='bx bx-lock-alt'></i>
+                                <input type="password" id="loginPass" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="forgot-password">Şifremi Unuttum</a>
+                        
+                        <button type="submit" class="btn-primary btn-full">Giriş Yap</button>
+                    </form>
+                    
+                    <div class="social-login">
+                        <p>Veya şununla giriş yapın</p>
+                        <div class="social-icons">
+                            <div class="social-btn" id="google-signin-btn"><i class='bx bxl-google'></i></div>
+                            <div class="social-btn"><i class='bx bxl-apple'></i></div>
+                        </div>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 2rem; margin-bottom: 0; font-size: 0.9rem;">
+                        Hesabınız yok mu? <a href="register.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">Kayıt Ol</a>
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="firebase-init.js"></script>
+</body>
+</html>
